@@ -1,3 +1,9 @@
+## [4.4.8](https://github.com/salesforcecli/plugin-apex/compare/4.4.7...4.4.8) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([09c280d](https://github.com/salesforcecli/plugin-apex/commit/09c280d7f42e40170b7df0227af8553f8cad50d3))
+
 ## [4.4.7](https://github.com/salesforcecli/plugin-apex/compare/4.4.6...4.4.7) (2026-11-03)
 
 ### Bug Fixes
