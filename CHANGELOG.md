@@ -1,3 +1,9 @@
+## [4.4.9](https://github.com/salesforcecli/plugin-apex/compare/4.4.8...4.4.9) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.21.0 to 8.23.1 ([6070144](https://github.com/salesforcecli/plugin-apex/commit/6070144c0af84672ca30ac245de1758b2ceaa8ff))
+
 ## [4.4.8](https://github.com/salesforcecli/plugin-apex/compare/4.4.7...4.4.8) (2026-12-06)
 
 ### Bug Fixes
