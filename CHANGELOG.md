@@ -1,3 +1,9 @@
+## [4.4.11](https://github.com/salesforcecli/plugin-apex/compare/4.4.10...4.4.11) (2026-12-07)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml from 3.14.1 to 3.15.2 ([78ebd84](https://github.com/salesforcecli/plugin-apex/commit/78ebd8452f59c7737ae9511749fefe5cc9c6887c))
+
 ## [4.4.10](https://github.com/salesforcecli/plugin-apex/compare/4.4.9...4.4.10) (2026-12-06)
 
 ### Bug Fixes
