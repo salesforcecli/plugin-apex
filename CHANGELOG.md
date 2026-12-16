@@ -1,3 +1,9 @@
+## [4.4.12](https://github.com/salesforcecli/plugin-apex/compare/4.4.11...4.4.12) (2026-12-16)
+
+### Bug Fixes
+
+- **deps:** bump semver from 5.7.2 to 5.7.3 ([5bda7fd](https://github.com/salesforcecli/plugin-apex/commit/5bda7fd36aa09eef8cda5bc01963fdd298cd5512))
+
 ## [4.4.11](https://github.com/salesforcecli/plugin-apex/compare/4.4.10...4.4.11) (2026-12-07)
 
 ### Bug Fixes
