@@ -113,7 +113,9 @@
               "MethodName": {
                 "type": "string"
               },
-              "Outcome": {},
+              "Outcome": {
+                "$ref": "#/definitions/ApexTestOutcome"
+              },
               "ApexClass": {
                 "type": "object",
                 "properties": {
@@ -318,6 +320,10 @@
     "ApexTestRunResultStatus": {
       "type": "string",
       "enum": ["Queued", "Processing", "Aborted", "Passed", "Failed", "Completed", "Skipped"]
+    },
+    "ApexTestOutcome": {
+      "type": "string",
+      "enum": ["Pass", "Fail", "CompileFail", "Skip"]
     },
     "TestRunIdResult": {
       "type": "object",
