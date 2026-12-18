@@ -76,10 +76,7 @@
             "testTotalTime",
             "commandTime",
             "hostname",
-            "orgId",
-            "username",
-            "testRunId",
-            "userId"
+            "orgId"
           ],
           "additionalProperties": false
         },
@@ -107,7 +104,7 @@
                 "type": "string"
               },
               "Outcome": {
-                "$ref": "#/definitions/ApexTestResultOutcome"
+                "$ref": "#/definitions/ApexTestOutcome"
               },
               "ApexClass": {
                 "type": "object",
@@ -122,7 +119,7 @@
                     "type": "string"
                   }
                 },
-                "required": ["Id", "Name", "NamespacePrefix"],
+                "required": ["Name"],
                 "additionalProperties": false
               },
               "RunTime": {
@@ -132,18 +129,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "Id",
-              "QueueItemId",
-              "StackTrace",
-              "Message",
-              "AsyncApexJobId",
-              "MethodName",
-              "Outcome",
-              "ApexClass",
-              "RunTime",
-              "FullName"
-            ],
+            "required": ["Outcome", "ApexClass", "RunTime", "FullName"],
             "additionalProperties": false
           }
         },
@@ -180,10 +166,10 @@
                     "type": "string"
                   },
                   "NamespacePrefix": {
-                    "type": "string"
+                    "type": ["string", "null"]
                   }
                 },
-                "required": ["Id", "Name", "NamespacePrefix"],
+                "required": ["Name", "NamespacePrefix"],
                 "additionalProperties": false
               },
               "TestSetupTime": {
@@ -193,17 +179,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "Id",
-              "StackTrace",
-              "Message",
-              "AsyncApexJobId",
-              "MethodName",
-              "ApexLogId",
-              "ApexClass",
-              "TestSetupTime",
-              "FullName"
-            ],
+            "required": ["StackTrace", "Message", "ApexLogId", "ApexClass", "TestSetupTime", "FullName"],
             "additionalProperties": false
           }
         },
@@ -256,7 +232,7 @@
                         "type": "string"
                       }
                     },
-                    "required": ["Id", "Name"],
+                    "required": ["Name"],
                     "additionalProperties": false
                   },
                   "Coverage": {
@@ -294,20 +270,14 @@
                         "type": "string"
                       }
                     },
-                    "required": ["Id", "Name"],
+                    "required": ["Name"],
                     "additionalProperties": false
                   },
                   "NumLinesUncovered": {
                     "type": "number"
                   }
                 },
-                "required": [
-                  "ApexTestClass",
-                  "TestMethodName",
-                  "NumLinesCovered",
-                  "ApexClassOrTrigger",
-                  "NumLinesUncovered"
-                ],
+                "required": ["ApexTestClass", "NumLinesCovered", "ApexClassOrTrigger", "NumLinesUncovered"],
                 "additionalProperties": false
               }
             },
@@ -341,7 +311,7 @@
       "type": "string",
       "enum": ["Queued", "Processing", "Aborted", "Passed", "Failed", "Completed", "Skipped"]
     },
-    "ApexTestResultOutcome": {
+    "ApexTestOutcome": {
       "type": "string",
       "enum": ["Pass", "Fail", "CompileFail", "Skip"]
     }

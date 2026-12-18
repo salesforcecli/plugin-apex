@@ -15,6 +15,8 @@
  */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { join } from 'node:path';
+import { Readable } from 'node:stream';
+import { EOL } from 'node:os';
 import fs from 'node:fs';
 import { expect } from 'chai';
 import { ExecuteService } from '@salesforce/apex-node';
@@ -42,6 +44,7 @@ describe('apex:execute', () => {
 
   beforeEach(async () => {
     sandboxStub = sinon.createSandbox();
+    sandboxStub.stub(process, 'stdin').value(Readable.from(['System.assert(true);\n']));
     uxStub = stubSfCommandUx(sandboxStub);
     sandboxStub.stub(Org, 'create').resolves({ getConnection: () => ({}) } as Org);
   });
@@ -58,7 +61,9 @@ describe('apex:execute', () => {
   });
 
   it('runs command with filepath flag and successful result', async () => {
-    const file = join('Users', 'test', 'path', 'to', 'file');
+    const file = join('Users', 'file.apex');
+    fs.mkdirSync('Users', { recursive: true });
+    fs.writeFileSync(file, 'System.assert(true);');
     const executeServiceStub = sandboxStub
       .stub(ExecuteService.prototype, 'executeAnonymous')
       .resolves({ compiled: true, success: true, logs: log });
@@ -73,13 +78,15 @@ describe('apex:execute', () => {
     expect(uxStub.log.firstCall.args[0]).to.include(log);
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        apexFilePath: file,
+        apexCode: 'System.assert(true);',
       },
     ]);
   });
 
   it('runs command with filepath + json flags and successful result', async () => {
-    const file = join('Users', 'test', 'path', 'to', 'file');
+    const file = join('Users', 'file.apex');
+    fs.mkdirSync('Users', { recursive: true });
+    fs.writeFileSync(file, 'System.assert(true);');
     const executeServiceStub = sandboxStub
       .stub(ExecuteService.prototype, 'executeAnonymous')
       .resolves({ compiled: true, success: true, logs: log });
@@ -92,7 +99,7 @@ describe('apex:execute', () => {
     expect(uxStub.log.firstCall.args[0]).to.include(log);
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        apexFilePath: file,
+        apexCode: 'System.assert(true);',
       },
     ]);
   });
@@ -111,7 +118,7 @@ describe('apex:execute', () => {
     expect(uxStub.log.firstCall.args[0]).to.include(log);
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        userInput: true,
+        apexCode: 'System.assert(true);' + EOL,
       },
     ]);
   });
@@ -130,13 +137,15 @@ describe('apex:execute', () => {
     expect(uxStub.log.firstCall.args[0]).to.include(log);
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        userInput: true,
+        apexCode: 'System.assert(true);' + EOL,
       },
     ]);
   });
 
   it('passes debug-level flag to executeAnonymous', async () => {
-    const file = join('Users', 'test', 'path', 'to', 'file');
+    const file = join('Users', 'file.apex');
+    fs.mkdirSync('Users', { recursive: true });
+    fs.writeFileSync(file, 'System.assert(true);');
     const executeServiceStub = sandboxStub
       .stub(ExecuteService.prototype, 'executeAnonymous')
       .resolves({ compiled: true, success: true, logs: log });
@@ -145,14 +154,16 @@ describe('apex:execute', () => {
 
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        apexFilePath: file,
+        apexCode: 'System.assert(true);',
         debugLevel: 'DETAIL',
       },
     ]);
   });
 
   it('passes category-level flags to executeAnonymous', async () => {
-    const file = join('Users', 'test', 'path', 'to', 'file');
+    const file = join('Users', 'file.apex');
+    fs.mkdirSync('Users', { recursive: true });
+    fs.writeFileSync(file, 'System.assert(true);');
     const executeServiceStub = sandboxStub
       .stub(ExecuteService.prototype, 'executeAnonymous')
       .resolves({ compiled: true, success: true, logs: log });
@@ -161,7 +172,7 @@ describe('apex:execute', () => {
 
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        apexFilePath: file,
+        apexCode: 'System.assert(true);',
         debugCategories: [
           { category: 'Apex_code', level: 'FINEST' },
           { category: 'Db', level: 'FINE' },
@@ -204,7 +215,9 @@ describe('apex:execute', () => {
   });
 
   it('deduplicates category-level entries with last-wins', async () => {
-    const file = join('Users', 'test', 'path', 'to', 'file');
+    const file = join('Users', 'file.apex');
+    fs.mkdirSync('Users', { recursive: true });
+    fs.writeFileSync(file, 'System.assert(true);');
     const executeServiceStub = sandboxStub
       .stub(ExecuteService.prototype, 'executeAnonymous')
       .resolves({ compiled: true, success: true, logs: log });
@@ -213,7 +226,7 @@ describe('apex:execute', () => {
 
     expect(executeServiceStub.args[0]).to.deep.equal([
       {
-        apexFilePath: file,
+        apexCode: 'System.assert(true);',
         debugCategories: [{ category: 'Apex_code', level: 'FINEST' }],
       },
     ]);

@@ -20,7 +20,7 @@ import { Connection } from '@salesforce/core';
 import sinon from 'sinon';
 import { Ux } from '@salesforce/sf-plugins-core';
 import { expect, config } from 'chai';
-import { HumanReporter } from '@salesforce/apex-node';
+import { formatHuman } from '@salesforce/apex-node';
 import { TestReporter } from '../../src/reporters/testReporter.js';
 import { testRunSimple } from '../testData.js';
 
@@ -31,7 +31,7 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
   let testReporter: TestReporter;
   let connection: Connection;
   let ux: Ux;
-  let humanReporterFormatStub: sinon.SinonStub;
+  let log: sinon.SinonStub;
   beforeEach(() => {
     sandbox = sinon.createSandbox();
 
@@ -40,10 +40,7 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
     ux = new Ux({ jsonEnabled: false });
 
     // Stub methods
-    humanReporterFormatStub = sandbox.stub(HumanReporter.prototype, 'format');
-    humanReporterFormatStub.returns('Mocked human report output');
-
-    sandbox.stub(ux, 'log');
+    log = sandbox.stub(ux, 'log');
 
     testReporter = new TestReporter(ux, connection);
   });
@@ -71,14 +68,9 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
 
       await testReporter.report(testRunSimple, options);
 
-      expect(humanReporterFormatStub.calledOnce).to.be.true;
-      const formatArgs = humanReporterFormatStub.getCall(0).args;
-
-      // Verify the parameters: format(result, detailedCoverage, concise, isUnifiedLogic)
-      expect(formatArgs[0]).to.equal(testRunSimple);
-      expect(formatArgs[1]).to.be.false; // detailedCoverage
-      expect(formatArgs[2]).to.be.false; // concise
-      expect(formatArgs[3]).to.be.true; // isUnifiedLogic
+      expect(log.lastCall.args[0]).to.equal(
+        formatHuman(testRunSimple, options['detailed-coverage'], options.concise, options.isUnifiedLogic)
+      );
     });
 
     it('should pass isUnifiedLogic=undefined to HumanReporter when not specified', async () => {
@@ -92,10 +84,9 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
 
       await testReporter.report(testRunSimple, options);
 
-      expect(humanReporterFormatStub.calledOnce).to.be.true;
-      const formatArgs = humanReporterFormatStub.getCall(0).args;
-
-      expect(formatArgs[3]).to.be.undefined; // isUnifiedLogic should be undefined
+      expect(log.lastCall.args[0]).to.equal(
+        formatHuman(testRunSimple, options['detailed-coverage'], options.concise, undefined)
+      );
     });
 
     it('should pass isUnifiedLogic=false explicitly', async () => {
@@ -109,10 +100,9 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
 
       await testReporter.report(testRunSimple, options);
 
-      expect(humanReporterFormatStub.calledOnce).to.be.true;
-      const formatArgs = humanReporterFormatStub.getCall(0).args;
-
-      expect(formatArgs[3]).to.be.false; // isUnifiedLogic should be false
+      expect(log.lastCall.args[0]).to.equal(
+        formatHuman(testRunSimple, options['detailed-coverage'], options.concise, options.isUnifiedLogic)
+      );
     });
   });
 
@@ -129,27 +119,13 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
 
       await testReporter.report(testRunSimple, options);
 
-      // HumanReporter should be called twice: once for file output, once for console output
-      expect(humanReporterFormatStub.calledTwice).to.be.true;
-
-      // Check the first call (for file output via buildOutputDirConfig)
-      const firstCallArgs = humanReporterFormatStub.getCall(0).args;
-
-      // Check the second call (for console output via logHuman)
-      const secondCallArgs = humanReporterFormatStub.getCall(1).args;
-
-      // Both calls should have isUnifiedLogic=true
-      expect(firstCallArgs[3]).to.be.true; // isUnifiedLogic in first call
-      expect(secondCallArgs[3]).to.be.true; // isUnifiedLogic in second call
-
-      // Verify other parameters in first call
-      expect(firstCallArgs[1]).to.be.true; // detailedCoverage
-      expect(firstCallArgs[2]).to.be.false; // concise
+      const output = formatHuman(testRunSimple, true, false, true);
+      expect(log.lastCall.args[0]).to.equal(output);
+      expect(fs.readFileSync('test-output-dir/test-result.txt', 'utf8')).to.equal(output);
     });
 
     it('should create output directory with test-result.txt containing formatted output', async () => {
-      const expectedOutput = 'Test output with unified logic formatting';
-      humanReporterFormatStub.returns(expectedOutput);
+      const expectedOutput = formatHuman(testRunSimple, false, false, true);
 
       const options = {
         'result-format': 'human',
@@ -184,10 +160,9 @@ describe('TestReporter - isUnifiedLogic parameter', () => {
 
       await testReporter.report(testRunSimple, options);
 
-      expect(humanReporterFormatStub.calledOnce).to.be.true;
-      const formatArgs = humanReporterFormatStub.getCall(0).args;
-
-      expect(formatArgs[3]).to.be.undefined; // isUnifiedLogic should be undefined
+      expect(log.lastCall.args[0]).to.equal(
+        formatHuman(testRunSimple, options['detailed-coverage'], options.concise, undefined)
+      );
     });
   });
 });

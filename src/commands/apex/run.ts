@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+import { readFile } from 'node:fs/promises';
+import { EOL } from 'node:os';
+import { createInterface } from 'node:readline';
 import {
   ApexExecuteOptions,
   ExecuteService,
@@ -100,6 +103,28 @@ export default class Run extends SfCommand<ExecuteResult> {
     }),
   };
 
+  private static async readApexFromStdin(): Promise<string> {
+    process.stdout.write(messages.getMessage('execAnonInputPrompt'));
+    const input = createInterface({ input: process.stdin });
+    let source = '';
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      input.close();
+    }, 60_000);
+    try {
+      for await (const line of input) {
+        timeout.refresh();
+        source += line + EOL;
+      }
+    } finally {
+      clearTimeout(timeout);
+      input.close();
+    }
+    if (timedOut) throw new SfError(messages.getMessage('execAnonInputTimeout'));
+    return source;
+  }
+
   public async run(): Promise<ExecuteResult> {
     const { flags } = await this.parse(Run);
     const conn = flags['target-org'].getConnection(flags['api-version']);
@@ -113,7 +138,7 @@ export default class Run extends SfCommand<ExecuteResult> {
     }, []);
 
     const execAnonOptions: ApexExecuteOptions = {
-      ...(flags.file ? { apexFilePath: flags.file } : { userInput: true }),
+      apexCode: flags.file ? await readFile(flags.file, 'utf8') : await Run.readApexFromStdin(),
       ...(flags['debug-level'] ? { debugLevel: flags['debug-level'] } : {}),
       ...(debugCategories?.length ? { debugCategories } : {}),
     };

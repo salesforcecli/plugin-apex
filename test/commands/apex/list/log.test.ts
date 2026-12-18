@@ -121,8 +121,13 @@ describe('apex:log:list', () => {
   });
 
   it('will list multiple logs --json', async () => {
-    sandbox.stub(LogService.prototype, 'getLogRecords').resolves(logRecords);
+    const recordsWithAttributes = logRecords.map((record) => ({
+      ...record,
+      attributes: { type: 'ApexLog', url: `/services/data/v65.0/tooling/sobjects/ApexLog/${record.Id}` },
+    }));
+    const recordsWithUserIds = recordsWithAttributes.map((record) => ({ ...record, LogUserId: '0055tgg0005PGdTnEAL' }));
+    sandbox.stub(LogService.prototype, 'getLogRecords').resolves(recordsWithUserIds);
     const result = await Log.run(['--json']);
-    expect(result).to.deep.equal(logRecords.map(formatStartTime));
+    expect(result).to.deep.equal(recordsWithAttributes.map(formatStartTime));
   });
 });

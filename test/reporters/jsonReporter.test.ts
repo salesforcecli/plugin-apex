@@ -30,6 +30,42 @@ import {
 } from '../testData.js';
 
 describe('JSON Test Reporter', () => {
+  it('serializes only nonempty diagnostics and namespaces on ordinary test rows', () => {
+    const reporter = new JsonReporter();
+    const [test] = testRunSimple.tests;
+    const formatted = reporter.format({
+      ...testRunSimple,
+      tests: [
+        test,
+        {
+          ...test,
+          stackTrace: undefined,
+          message: undefined,
+          apexClass: { ...test.apexClass, namespacePrefix: undefined },
+        },
+        {
+          ...test,
+          stackTrace: 'failure trace',
+          message: 'failure message',
+          apexClass: { ...test.apexClass, namespacePrefix: 'pkg' },
+        },
+        ...runWithMixed.tests,
+      ],
+    });
+    const { tests } = JSON.parse(JSON.stringify(formatted)) as typeof formatted;
+    expect(tests).to.deep.equal([
+      jsonResult.tests[0],
+      jsonResult.tests[0],
+      {
+        ...jsonResult.tests[0],
+        StackTrace: 'failure trace',
+        Message: 'failure message',
+        ApexClass: { ...jsonResult.tests[0].ApexClass, NamespacePrefix: 'pkg' },
+      },
+      ...mixedResult.tests,
+    ]);
+  });
+
   it('should report successful test results without code coverage', () => {
     const reporter = new JsonReporter();
     const formatted = reporter.format(testRunSimple);
@@ -57,6 +93,6 @@ describe('JSON Test Reporter', () => {
   it('should include @testSetup methods in setup array', () => {
     const reporter = new JsonReporter();
     const formatted = reporter.format(runWithSetup);
-    expect(formatted).to.deep.equal(jsonWithSetup);
+    expect(JSON.parse(JSON.stringify(formatted))).to.deep.equal(JSON.parse(JSON.stringify(jsonWithSetup)));
   });
 });

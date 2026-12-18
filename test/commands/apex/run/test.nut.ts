@@ -18,7 +18,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { execCmd, TestSession } from '@salesforce/cli-plugins-testkit';
 import { expect, config } from 'chai';
-import { TestRunIdResult } from '@salesforce/apex-node/lib/src/tests/types.js';
+import { TestRunIdResult } from '@salesforce/apex-node';
 import { RunResult } from '../../../../src/reporters/index.js';
 
 config.truncateThreshold = 0;
@@ -181,8 +181,6 @@ describe('apex run test', () => {
     expect(result?.tests[0]).to.have.all.keys(
       'Id',
       'QueueItemId',
-      'StackTrace',
-      'Message',
       'AsyncApexJobId',
       'MethodName',
       'Outcome',

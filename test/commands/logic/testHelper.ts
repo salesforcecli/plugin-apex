@@ -22,7 +22,6 @@ import { execCmd, TestSession } from '@salesforce/cli-plugins-testkit';
  * Also updates the sourceApiVersion to 65.0
  */
 export async function setupUnifiedFrameworkProject(): Promise<TestSession> {
-   
   const session = await TestSession.create({
     project: {
       gitClone: 'https://github.com/trailheadapps/dreamhouse-lwc.git',
@@ -72,7 +71,14 @@ export async function setupUnifiedFrameworkProject(): Promise<TestSession> {
     fs.mkdirSync(flowTestsDir, { recursive: true });
   }
 
-  fs.copyFileSync(flowTestXml, targetTestFile);
+  const account = execCmd<{ id: string }>(
+    'data create record --sobject Account --values "Name=FlowTestAccount Industry=Agriculture" --json',
+    { ensureExitCode: 0, cli: 'sf' }
+  ).jsonOutput?.result;
+  if (!account?.id) {
+    throw new Error('No Account ID returned for the Flow test fixture');
+  }
+  fs.writeFileSync(targetTestFile, fs.readFileSync(flowTestXml, 'utf8').replace('FLOW_TEST_ACCOUNT_ID', account.id));
 
   const sfdxProjectPath = path.join(session.project.dir, 'sfdx-project.json');
 

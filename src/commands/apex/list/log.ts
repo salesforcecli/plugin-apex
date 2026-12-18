@@ -26,8 +26,11 @@ import { Messages } from '@salesforce/core';
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/plugin-apex', 'list');
 
-export type LogListResult = LogRecord[];
-type LogForTable = Omit<LogRecord, 'DurationMilliseconds' | 'User'> & { DurationMilliseconds: string; User: string };
+export type LogListResult = Array<Omit<LogRecord, 'LogUserId'>>;
+type LogForTable = Omit<LogRecord, 'DurationMilliseconds' | 'User'> & {
+  DurationMilliseconds: string;
+  User?: string | null;
+};
 
 export default class Log extends SfCommand<LogListResult> {
   public static readonly summary = messages.getMessage('summary');
@@ -53,26 +56,30 @@ export default class Log extends SfCommand<LogListResult> {
       return [];
     }
 
-    if (!flags.json) {
-      // while not required to prevent table output, save a few iterations if only printing json
-      this.table({
-        data: logRecords.map(formatForTable),
-        columns: [
-          'Application',
-          { key: 'DurationMilliseconds', name: 'Duration (ms)' },
-          'Id',
-          'Location',
-          { key: 'LogLength', name: 'Size (B)' },
-          { key: 'User', name: 'Log User' },
-          'Operation',
-          'Request',
-          { key: 'StartTime', name: 'Start Time' },
-          'Status',
-        ],
-        overflow: 'wrap',
+    if (this.jsonEnabled()) {
+      return logRecords.map((logRecord) => {
+        const record = { ...logRecord };
+        delete record.LogUserId;
+        return record;
       });
     }
 
+    this.table({
+      data: logRecords.map(formatForTable),
+      columns: [
+        'Application',
+        { key: 'DurationMilliseconds', name: 'Duration (ms)' },
+        'Id',
+        'Location',
+        { key: 'LogLength', name: 'Size (B)' },
+        { key: 'User', name: 'Log User' },
+        'Operation',
+        'Request',
+        { key: 'StartTime', name: 'Start Time' },
+        'Status',
+      ],
+      overflow: 'wrap',
+    });
     return logRecords;
   }
 }
@@ -80,7 +87,7 @@ export default class Log extends SfCommand<LogListResult> {
 const formatForTable = (logRecord: LogRecord): LogForTable => ({
   ...logRecord,
   DurationMilliseconds: String(logRecord.DurationMilliseconds),
-  User: logRecord.LogUser.Name,
+  User: logRecord.LogUser?.Name,
 });
 
 export const formatStartTime = (lr: LogRecord): LogRecord => ({ ...lr, StartTime: formatTime(lr.StartTime) });
