@@ -76,10 +76,7 @@
             "testTotalTime",
             "commandTime",
             "hostname",
-            "orgId",
-            "username",
-            "testRunId",
-            "userId"
+            "orgId"
           ],
           "additionalProperties": false
         },
@@ -95,10 +92,10 @@
                 "type": "string"
               },
               "StackTrace": {
-                "type": "string"
+                "type": ["string", "null"]
               },
               "Message": {
-                "type": "string"
+                "type": ["string", "null"]
               },
               "AsyncApexJobId": {
                 "type": "string"
@@ -106,9 +103,7 @@
               "MethodName": {
                 "type": "string"
               },
-              "Outcome": {
-                "$ref": "#/definitions/ApexTestResultOutcome"
-              },
+              "Outcome": {},
               "ApexClass": {
                 "type": "object",
                 "properties": {
@@ -119,10 +114,10 @@
                     "type": "string"
                   },
                   "NamespacePrefix": {
-                    "type": "string"
+                    "type": ["string", "null"]
                   }
                 },
-                "required": ["Id", "Name", "NamespacePrefix"],
+                "required": ["Name", "NamespacePrefix"],
                 "additionalProperties": false
               },
               "RunTime": {
@@ -132,18 +127,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "Id",
-              "QueueItemId",
-              "StackTrace",
-              "Message",
-              "AsyncApexJobId",
-              "MethodName",
-              "Outcome",
-              "ApexClass",
-              "RunTime",
-              "FullName"
-            ],
+            "required": ["StackTrace", "Message", "Outcome", "ApexClass", "RunTime", "FullName"],
             "additionalProperties": false
           }
         },
@@ -180,10 +164,10 @@
                     "type": "string"
                   },
                   "NamespacePrefix": {
-                    "type": "string"
+                    "type": ["string", "null"]
                   }
                 },
-                "required": ["Id", "Name", "NamespacePrefix"],
+                "required": ["Name", "NamespacePrefix"],
                 "additionalProperties": false
               },
               "TestSetupTime": {
@@ -193,17 +177,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "Id",
-              "StackTrace",
-              "Message",
-              "AsyncApexJobId",
-              "MethodName",
-              "ApexLogId",
-              "ApexClass",
-              "TestSetupTime",
-              "FullName"
-            ],
+            "required": ["StackTrace", "Message", "ApexLogId", "ApexClass", "TestSetupTime", "FullName"],
             "additionalProperties": false
           }
         },
@@ -256,7 +230,7 @@
                         "type": "string"
                       }
                     },
-                    "required": ["Id", "Name"],
+                    "required": ["Name"],
                     "additionalProperties": false
                   },
                   "Coverage": {
@@ -294,20 +268,14 @@
                         "type": "string"
                       }
                     },
-                    "required": ["Id", "Name"],
+                    "required": ["Name"],
                     "additionalProperties": false
                   },
                   "NumLinesUncovered": {
                     "type": "number"
                   }
                 },
-                "required": [
-                  "ApexTestClass",
-                  "TestMethodName",
-                  "NumLinesCovered",
-                  "ApexClassOrTrigger",
-                  "NumLinesUncovered"
-                ],
+                "required": ["ApexTestClass", "NumLinesCovered", "ApexClassOrTrigger", "NumLinesUncovered"],
                 "additionalProperties": false
               }
             },
@@ -340,10 +308,6 @@
     "ApexTestRunResultStatus": {
       "type": "string",
       "enum": ["Queued", "Processing", "Aborted", "Passed", "Failed", "Completed", "Skipped"]
-    },
-    "ApexTestResultOutcome": {
-      "type": "string",
-      "enum": ["Pass", "Fail", "CompileFail", "Skip"]
     }
   }
 }
