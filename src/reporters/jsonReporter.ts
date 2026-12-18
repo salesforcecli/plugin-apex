@@ -13,8 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { ApexTestResultOutcome, TestResult } from '@salesforce/apex-node';
-import { ApexTestRunResultStatus } from '@salesforce/apex-node/lib/src/tests/types.js';
+import { ApexTestOutcome, ApexTestRunResultStatus, TestResult } from '@salesforce/apex-node';
 
 export type RunResult = {
   summary: Summary;
@@ -37,24 +36,22 @@ type Summary = {
   commandTime: string;
   hostname: string;
   orgId: string;
-  username: string;
-  testRunId: string;
-  userId: string;
+  username?: string;
+  testRunId?: string;
+  userId?: string;
   orgWideCoverage?: string;
   testRunCoverage?: string;
 };
 
 type CliTestResult = {
-  Id: string;
-  QueueItemId: string;
-  // TODO: in next major version change to string | null
-  StackTrace: string;
-  // TODO: in next major version change to string | null
-  Message: string;
-  AsyncApexJobId: string;
-  MethodName: string;
-  Outcome: ApexTestResultOutcome;
-  ApexClass: { Id: string; Name: string; NamespacePrefix: string };
+  Id?: string;
+  QueueItemId?: string;
+  StackTrace: string | null;
+  Message: string | null;
+  AsyncApexJobId?: string;
+  MethodName?: string;
+  Outcome: ApexTestOutcome;
+  ApexClass: { Id?: string; Name: string; NamespacePrefix: string | null };
   RunTime: number;
   FullName: string;
 };
@@ -70,27 +67,27 @@ type ClassCoverage = {
 
 type PerClassCoverage = {
   ApexTestClass: {
-    Id: string;
+    Id?: string;
     Name: string;
   };
   Coverage?: { coveredLines: number[]; uncoveredLines: number[] };
-  TestMethodName: string;
+  TestMethodName?: string;
   NumLinesCovered: number;
   ApexClassOrTrigger: {
-    Id: string;
+    Id?: string;
     Name: string;
   };
   NumLinesUncovered: number;
 };
 
 type CliTestSetupResult = {
-  Id: string;
+  Id?: string;
   StackTrace: string | null;
   Message: string | null;
-  AsyncApexJobId: string;
-  MethodName: string;
+  AsyncApexJobId?: string;
+  MethodName?: string;
   ApexLogId: string | null;
-  ApexClass: { Id: string; Name: string; NamespacePrefix: string };
+  ApexClass: { Id?: string; Name: string; NamespacePrefix: string | null };
   TestSetupTime: number;
   FullName: string;
 };
@@ -115,7 +112,7 @@ export class JsonReporter {
         failing: result.summary.failing,
         hostname: result.summary.hostname,
         orgId: result.summary.orgId,
-        outcome: result.summary.outcome as ApexTestRunResultStatus,
+        outcome: result.summary.outcome,
         passRate: result.summary.passRate,
         passing: result.summary.passing,
         skipped: result.summary.skipped,
@@ -131,15 +128,15 @@ export class JsonReporter {
       tests: result.tests.map((test) => ({
         Id: test.id,
         QueueItemId: test.queueItemId,
-        StackTrace: test.stackTrace as string,
-        Message: test.message as string,
+        StackTrace: test.stackTrace ?? null,
+        Message: test.message ?? null,
         AsyncApexJobId: test.asyncApexJobId,
         MethodName: test.methodName,
         Outcome: test.outcome,
         ApexClass: {
           Id: test.apexClass.id,
           Name: test.apexClass.name,
-          NamespacePrefix: test.apexClass.namespacePrefix,
+          NamespacePrefix: test.apexClass.namespacePrefix ?? null,
         },
         RunTime: test.runTime,
         FullName: test.fullName,
@@ -149,15 +146,15 @@ export class JsonReporter {
         ? {
             setup: result.setup.map((s) => ({
               Id: s.id,
-              StackTrace: s.stackTrace,
-              Message: s.message,
+              StackTrace: s.stackTrace ?? null,
+              Message: s.message ?? null,
               AsyncApexJobId: s.asyncApexJobId,
               MethodName: s.methodName,
-              ApexLogId: s.apexLogId,
+              ApexLogId: s.apexLogId ?? null,
               ApexClass: {
                 Id: s.apexClass.id,
                 Name: s.apexClass.name,
-                NamespacePrefix: s.apexClass.namespacePrefix,
+                NamespacePrefix: s.apexClass.namespacePrefix ?? null,
               },
               TestSetupTime: s.testSetupTime,
               FullName: s.fullName,

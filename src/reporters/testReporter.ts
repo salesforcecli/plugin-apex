@@ -15,11 +15,11 @@
  */
 
 import {
-  HumanReporter,
-  JUnitReporter,
+  formatHuman,
+  formatJUnit,
   OutputDirConfig,
   ResultFormat,
-  TapReporter,
+  formatTap,
   TestResult,
   TestRunIdResult,
   TestService,
@@ -157,32 +157,32 @@ export class TestReporter {
               ]
             : []),
         ];
-        outputDirConfig.resultFormats = [ResultFormat.junit];
+        outputDirConfig.resultFormats = ['junit'];
       }
 
       if (typeof resultFormat === 'undefined' && synchronous) {
-        resultFormat = ResultFormat.human;
+        resultFormat = 'human';
       }
 
       // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
       switch (resultFormat) {
-        case ResultFormat.tap:
+        case 'tap':
           outputDirConfig.fileInfos?.push({
             filename: 'test-result.txt',
-            content: new TapReporter().format(result),
+            content: formatTap(result),
           });
-          outputDirConfig.resultFormats?.push(ResultFormat.tap);
+          outputDirConfig.resultFormats?.push('tap');
           break;
-        case ResultFormat.junit:
+        case 'junit':
           outputDirConfig.fileInfos?.push({
             filename: 'test-result.xml',
-            content: new JUnitReporter().format(result),
+            content: formatJUnit(result),
           });
           break;
-        case ResultFormat.human:
+        case 'human':
           outputDirConfig.fileInfos?.push({
             filename: 'test-result.txt',
-            content: new HumanReporter().format(result, detailedCoverage, concise, isUnifiedLogic),
+            content: formatHuman(result, detailedCoverage, concise, isUnifiedLogic),
           });
           break;
         default:
@@ -212,24 +212,23 @@ export class TestReporter {
     if (outputDir) {
       this.ux.log(messages.getMessage('outputDirHint', [outputDir]));
     }
-    const humanReporter = new HumanReporter();
-    const output = humanReporter.format(result, detailedCoverage, concise, isUnifiedLogic);
+    const output = formatHuman(result, detailedCoverage, concise, isUnifiedLogic);
     this.ux.log(output);
   }
 
   private logTap(result: TestResult): void {
-    const reporter = new TapReporter();
     const hint = this.formatReportHint(result);
-    this.ux.log(reporter.format(result, [hint]));
+    this.ux.log(formatTap(result, [hint]));
   }
 
   private logJUnit(result: TestResult): void {
-    const reporter = new JUnitReporter();
-    this.ux.log(reporter.format(result));
+    this.ux.log(formatJUnit(result));
   }
 
   private formatReportHint(result: TestResult): string {
-    let reportArgs = `-i ${result.summary.testRunId}`;
+    const runId = result.summary.testRunId;
+    if (!runId) return '';
+    let reportArgs = `-i ${runId}`;
     const username = this.connection?.getUsername();
     if (username) {
       reportArgs += ` -o ${username}`;

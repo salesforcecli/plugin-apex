@@ -92,3 +92,11 @@ Compilation failed at Ln %s, Col %s with the error:
 # executeRuntimeSuccess
 
 Executed successfully.
+
+# execAnonInputPrompt
+
+Start typing Apex code. Press the Enter key after each line, then press CTRL+D when finished.
+
+# execAnonInputTimeout
+
+Timed out while waiting for user input.

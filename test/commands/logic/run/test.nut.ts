@@ -16,7 +16,7 @@
 
 import { execCmd, TestSession } from '@salesforce/cli-plugins-testkit';
 import { expect, config } from 'chai';
-import { TestRunIdResult } from '@salesforce/apex-node/lib/src/tests/types.js';
+import { TestRunIdResult } from '@salesforce/apex-node';
 import { RunResult } from '../../../../src/reporters/index.js';
 import { setupUnifiedFrameworkProject } from '../testHelper.js';
 

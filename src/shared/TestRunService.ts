@@ -82,7 +82,7 @@ export class TestRunService {
     // This was re-introduced due to https://github.com/forcedotcom/salesforcedx-vscode/issues/3154
     // Address with W-9163533
     const result =
-      flags.synchronous && testLevel === TestLevel.RunSpecifiedTests
+      flags.synchronous && testLevel === 'RunSpecifiedTests'
         ? await TestRunService.runTest(testService, flags, testLevel, config, cancellationToken)
         : await TestRunService.runTestAsynchronous(testService, flags, testLevel, config, cancellationToken);
 
@@ -117,7 +117,7 @@ export class TestRunService {
   private static async runTest(
     testService: TestService,
     flags: TestRunFlags,
-    testLevel: TestLevel,
+    testLevel: 'RunSpecifiedTests',
     config: TestRunConfig,
     cancellationToken: CancellationTokenSource
   ): Promise<TestResult> {
@@ -224,7 +224,7 @@ export class TestRunService {
     }
 
     // If error message condition is valid, return the original error.
-    const hasSpecifiedTestLevel = testLevel === TestLevel.RunSpecifiedTests;
+    const hasSpecifiedTestLevel = testLevel === 'RunSpecifiedTests';
     const hasNoTestNames = !flags.tests?.length;
     const hasNoClassNames = !flags['class-names']?.length;
     const hasNoSuiteNames = !flags['suite-names']?.length;
@@ -276,8 +276,8 @@ export class TestRunService {
       return testLevel;
     }
     if (Boolean(classNames) || Boolean(suiteNames) || tests) {
-      return TestLevel.RunSpecifiedTests;
+      return 'RunSpecifiedTests';
     }
-    return TestLevel.RunLocalTests;
+    return 'RunLocalTests';
   }
 }
