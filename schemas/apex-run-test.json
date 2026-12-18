@@ -102,10 +102,10 @@
                 "type": "string"
               },
               "StackTrace": {
-                "type": ["string", "null"]
+                "type": "string"
               },
               "Message": {
-                "type": ["string", "null"]
+                "type": "string"
               },
               "AsyncApexJobId": {
                 "type": "string"
@@ -124,10 +124,10 @@
                     "type": "string"
                   },
                   "NamespacePrefix": {
-                    "type": ["string", "null"]
+                    "type": "string"
                   }
                 },
-                "required": ["Name", "NamespacePrefix"],
+                "required": ["Name"],
                 "additionalProperties": false
               },
               "RunTime": {
@@ -137,7 +137,7 @@
                 "type": "string"
               }
             },
-            "required": ["StackTrace", "Message", "Outcome", "ApexClass", "RunTime", "FullName"],
+            "required": ["Outcome", "ApexClass", "RunTime", "FullName"],
             "additionalProperties": false
           }
         },

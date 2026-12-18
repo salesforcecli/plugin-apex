@@ -105,8 +105,6 @@ describe('apex get test', () => {
     expect(result?.tests[0]).to.have.all.keys(
       'Id',
       'QueueItemId',
-      'StackTrace',
-      'Message',
       'AsyncApexJobId',
       'MethodName',
       'Outcome',

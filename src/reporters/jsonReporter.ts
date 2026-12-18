@@ -46,12 +46,12 @@ type Summary = {
 type CliTestResult = {
   Id?: string;
   QueueItemId?: string;
-  StackTrace: string | null;
-  Message: string | null;
+  StackTrace?: string;
+  Message?: string;
   AsyncApexJobId?: string;
   MethodName?: string;
   Outcome: ApexTestOutcome;
-  ApexClass: { Id?: string; Name: string; NamespacePrefix: string | null };
+  ApexClass: { Id?: string; Name: string; NamespacePrefix?: string };
   RunTime: number;
   FullName: string;
 };
@@ -128,15 +128,15 @@ export class JsonReporter {
       tests: result.tests.map((test) => ({
         Id: test.id,
         QueueItemId: test.queueItemId,
-        StackTrace: test.stackTrace ?? null,
-        Message: test.message ?? null,
+        ...(test.stackTrace ? { StackTrace: test.stackTrace } : {}),
+        ...(test.message ? { Message: test.message } : {}),
         AsyncApexJobId: test.asyncApexJobId,
         MethodName: test.methodName,
         Outcome: test.outcome,
         ApexClass: {
           Id: test.apexClass.id,
           Name: test.apexClass.name,
-          NamespacePrefix: test.apexClass.namespacePrefix ?? null,
+          ...(test.apexClass.namespacePrefix ? { NamespacePrefix: test.apexClass.namespacePrefix } : {}),
         },
         RunTime: test.runTime,
         FullName: test.fullName,
