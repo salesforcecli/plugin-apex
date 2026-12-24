@@ -1,3 +1,9 @@
+## [4.4.13](https://github.com/salesforcecli/plugin-apex/compare/4.4.12...4.4.13) (2026-12-24)
+
+### Bug Fixes
+
+- **deps:** bump http-cache-semantics from 4.2.0 to 4.3.0 ([fc8ac23](https://github.com/salesforcecli/plugin-apex/commit/fc8ac23ba9e1af0a68d7b0227e24b243878538af))
+
 ## [4.4.12](https://github.com/salesforcecli/plugin-apex/compare/4.4.11...4.4.12) (2026-12-16)
 
 ### Bug Fixes
