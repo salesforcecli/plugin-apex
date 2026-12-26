@@ -14,8 +14,7 @@
  * limitations under the License.
  */
 
-import { ApexTestResultOutcome, ApexTestRunResultStatus, TestResult } from '@salesforce/apex-node';
-import { TestCategory } from '@salesforce/apex-node/lib/src/tests/types.js';
+import { TestResult } from '@salesforce/apex-node';
 import { RunResult } from '../src/reporters/index.js';
 
 // TODO: these should be typed, once the types have been updated in a major bump
@@ -27,7 +26,7 @@ export const testRunWithFailuresResult = {
     failing: 1,
     hostname: 'https://na139.salesforce.com',
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Failed,
+    outcome: 'Failed',
     passRate: '50%',
     passing: 1,
     skipped: 0,
@@ -44,14 +43,12 @@ export const testRunWithFailuresResult = {
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: null,
       },
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       FullName: 'MyApexTests.testConfig',
       Id: '07Mxx00000ErgiHUAR',
-      Message: null,
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Fail,
+      Outcome: 'Fail',
       QueueItemId: '709xx000001IlUMQA0',
       RunTime: 53,
       StackTrace: 'Error running test',
@@ -65,7 +62,7 @@ export const logicTestRunWithFailuresResult = {
     failing: 1,
     hostname: 'https://na139.salesforce.com',
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Failed,
+    outcome: 'Failed',
     passRate: '50%',
     passing: 1,
     skipped: 0,
@@ -83,18 +80,16 @@ export const logicTestRunWithFailuresResult = {
       Id: '07Mxx00000ErgiHUAR',
       QueueItemId: '709xx000001IlUMQA0',
       StackTrace: 'Error running test',
-      Message: null,
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Fail,
+      Outcome: 'Fail',
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: null,
       },
       RunTime: 53,
       FullName: 'MyApexTests.testConfig',
-      Category: TestCategory.Apex,
+      Category: 'Apex',
     },
   ],
 };
@@ -106,7 +101,7 @@ export const logicTestRunSimpleResult = {
     failing: 0,
     hostname: 'https://na139.salesforce.com',
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passRate: '100%',
     passing: 1,
     skipped: 0,
@@ -123,18 +118,15 @@ export const logicTestRunSimpleResult = {
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: '',
       },
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       FullName: 'MyApexTests.testConfig',
       Id: '07Mxx00000ErgiHUAR',
-      Message: '',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Pass,
+      Outcome: 'Pass',
       QueueItemId: '709xx000001IlUMQA0',
       RunTime: 53,
-      StackTrace: '',
-      Category: TestCategory.Apex,
+      Category: 'Apex',
     },
   ],
 };
@@ -146,7 +138,7 @@ export const testRunSimpleResult: RunResult = {
     failing: 0,
     hostname: 'https://na139.salesforce.com',
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passRate: '100%',
     passing: 1,
     skipped: 0,
@@ -163,17 +155,14 @@ export const testRunSimpleResult: RunResult = {
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: '',
       },
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       FullName: 'MyApexTests.testConfig',
       Id: '07Mxx00000ErgiHUAR',
-      Message: '',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Pass,
+      Outcome: 'Pass',
       QueueItemId: '709xx000001IlUMQA0',
       RunTime: 53,
-      StackTrace: '',
     },
   ],
 };
@@ -183,7 +172,7 @@ export const testRunSimple: TestResult = {
     failRate: '0%',
     testsRan: 1,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passing: 1,
     failing: 0,
     skipped: 0,
@@ -206,7 +195,7 @@ export const testRunSimple: TestResult = {
       message: '',
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
@@ -226,7 +215,7 @@ export const logicTestRunSimple: TestResult = {
     failRate: '0%',
     testsRan: 1,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passing: 1,
     failing: 0,
     skipped: 0,
@@ -248,7 +237,7 @@ export const logicTestRunSimple: TestResult = {
       stackTrace: '',
       message: '',
       asyncApexJobId: '707xx0000AUS2gHQQT',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       methodName: 'testConfig',
       apexLogId: null,
       apexClass: {
@@ -260,7 +249,7 @@ export const logicTestRunSimple: TestResult = {
       runTime: 53,
       testTimestamp: '2020-08-25T00:48:02.000+0000',
       fullName: 'MyApexTests.testConfig',
-      category: TestCategory.Apex,
+      category: 'Apex',
     },
   ],
 };
@@ -297,14 +286,13 @@ export const logicRunWithCoverage: TestResult = {
       stackTrace: null,
       message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
-      category: TestCategory.Apex,
+      category: 'Apex',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
-        // @ts-expect-error for types to change in next major
         namespacePrefix: null,
         fullName: 'MyApexTests',
       },
@@ -372,12 +360,11 @@ export const runWithCoverage: TestResult = {
       message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
-        // @ts-expect-error for types to change in next major
         namespacePrefix: null,
         fullName: 'MyApexTests',
       },
@@ -440,12 +427,11 @@ export const runWithFailures: TestResult = {
       message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Fail,
+      outcome: 'Fail',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
-        // @ts-expect-error for types to change in next major
         namespacePrefix: null,
         fullName: 'MyApexTests',
       },
@@ -481,17 +467,16 @@ export const logicRunWithFailures: TestResult = {
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
-        // @ts-expect-error for types to change in next major
         namespacePrefix: null,
         fullName: 'MyApexTests',
       },
       asyncApexJobId: '707xx0000AUS2gHQQT',
-      category: TestCategory.Apex,
+      category: 'Apex',
       fullName: 'MyApexTests.testConfig',
       id: '07Mxx00000ErgiHUAR',
       message: null,
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Fail,
+      outcome: 'Fail',
       queueItemId: '709xx000001IlUMQA0',
       runTime: 53,
       stackTrace: 'Error running test',
@@ -529,12 +514,11 @@ export const runWithMixed: TestResult = {
       message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Skip,
+      outcome: 'Skip',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
-        // @ts-expect-error for types to change in next major
         namespacePrefix: null,
         fullName: 'MyApexTests',
       },
@@ -558,7 +542,7 @@ export const mixedResult: RunResult = {
     failRate: '33%',
     testsRan: 3,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Failed,
+    outcome: 'Failed',
     passRate: '33%',
     testStartTime: '2020-08-25T00:48:02.000+0000',
     testExecutionTime: '53 ms',
@@ -570,17 +554,12 @@ export const mixedResult: RunResult = {
     {
       Id: '07Mxx00000ErgiHUAR',
       QueueItemId: '709xx000001IlUMQA0',
-      // @ts-expect-error for types to change in next major
-      StackTrace: null,
-      // @ts-expect-error for types to change in next major
-      Message: null,
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Skip,
+      Outcome: 'Skip',
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
-        Name: 'MyApexTests', // @ts-expect-error for types to change in next major
-        NamespacePrefix: null,
+        Name: 'MyApexTests',
       },
       // @ts-expect-error for types to change in next major
       RunTime: null,
@@ -600,7 +579,7 @@ export const failureResult = {
     failRate: '50%',
     testsRan: 2,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Failed,
+    outcome: 'Failed',
     passRate: '50%',
     testStartTime: '2020-08-25T00:48:02.000+0000',
     testExecutionTime: '53 ms',
@@ -613,14 +592,12 @@ export const failureResult = {
       Id: '07Mxx00000ErgiHUAR',
       QueueItemId: '709xx000001IlUMQA0',
       StackTrace: 'Error running test',
-      Message: null,
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       MethodName: 'testConfig',
       Outcome: 'Fail',
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: null,
       },
       RunTime: 53,
       FullName: 'MyApexTests.testConfig',
@@ -656,7 +633,7 @@ export const runWithFailureAndSuccess: TestResult = {
       message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'failingTestConfig',
-      outcome: ApexTestResultOutcome.Fail,
+      outcome: 'Fail',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
@@ -675,7 +652,7 @@ export const runWithFailureAndSuccess: TestResult = {
       message: '',
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'passingTestConfig',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
@@ -701,7 +678,7 @@ export const jsonResult: RunResult = {
     failRate: '0%',
     testsRan: 1,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passRate: '100%',
     testStartTime: '2020-08-25T00:48:02.000+0000',
     testExecutionTime: '53 ms',
@@ -713,15 +690,12 @@ export const jsonResult: RunResult = {
     {
       Id: '07Mxx00000ErgiHUAR',
       QueueItemId: '709xx000001IlUMQA0',
-      StackTrace: '',
-      Message: '',
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Pass,
+      Outcome: 'Pass',
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: '',
       },
       RunTime: 53,
       FullName: 'MyApexTests.testConfig',
@@ -782,7 +756,7 @@ export const jsonWithCoverage: RunResult = {
     testsRan: undefined,
     orgId: '00D4xx00000FH4IEAW',
     orgWideCoverage: '50%',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passRate: '100%',
     testExecutionTime: '53 ms',
     testRunId: '707xx0000AUS2gH',
@@ -798,20 +772,15 @@ export const jsonWithCoverage: RunResult = {
     {
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
-        Name: 'MyApexTests', // @ts-expect-error for types to change in next major
-        NamespacePrefix: null,
+        Name: 'MyApexTests',
       },
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       FullName: 'MyApexTests.testConfig',
       Id: '07Mxx00000ErgiHUAR',
-      // @ts-expect-error for types to change in next major
-      Message: null,
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Pass,
+      Outcome: 'Pass',
       QueueItemId: '709xx000001IlUMQA0',
       RunTime: 53,
-      // @ts-expect-error for types to change in next major
-      StackTrace: null,
     },
   ],
 };
@@ -833,7 +802,7 @@ export const runWithSetup: TestResult = {
     failRate: '0%',
     testsRan: 2,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passing: 2,
     failing: 0,
     skipped: 0,
@@ -857,7 +826,7 @@ export const runWithSetup: TestResult = {
       message: '',
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testConfig',
-      outcome: ApexTestResultOutcome.Pass,
+      outcome: 'Pass',
       apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
@@ -873,11 +842,8 @@ export const runWithSetup: TestResult = {
   setup: [
     {
       id: '07Mxx00000ErgiHUAZ',
-      stackTrace: null,
-      message: null,
       asyncApexJobId: '707xx0000AUS2gHQQT',
       methodName: 'testSetup',
-      apexLogId: null,
       apexClass: {
         id: '01pxx00000NWwb3AAD',
         name: 'MyApexTests',
@@ -902,7 +868,7 @@ export const jsonWithSetup: RunResult = {
     failRate: '0%',
     testsRan: 2,
     orgId: '00D4xx00000FH4IEAW',
-    outcome: ApexTestRunResultStatus.Passed,
+    outcome: 'Passed',
     passRate: '100%',
     testStartTime: '2020-08-25T00:48:02.000+0000',
     testExecutionTime: '100 ms',
@@ -914,15 +880,12 @@ export const jsonWithSetup: RunResult = {
     {
       Id: '07Mxx00000ErgiHUAR',
       QueueItemId: '709xx000001IlUMQA0',
-      StackTrace: '',
-      Message: '',
       AsyncApexJobId: '707xx0000AUS2gHQQT',
       MethodName: 'testConfig',
-      Outcome: ApexTestResultOutcome.Pass,
+      Outcome: 'Pass',
       ApexClass: {
         Id: '01pxx00000NWwb3AAD',
         Name: 'MyApexTests',
-        NamespacePrefix: '',
       },
       RunTime: 53,
       FullName: 'MyApexTests.testConfig',

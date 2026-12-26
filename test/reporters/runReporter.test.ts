@@ -203,9 +203,9 @@ describe('RunReporter', () => {
         success: false,
         diagnostic: [
           {
-            compileProblem: undefined as unknown as string,
-            exceptionMessage: undefined as unknown as string,
-            exceptionStackTrace: undefined as unknown as string,
+            compileProblem: undefined,
+            exceptionMessage: undefined,
+            exceptionStackTrace: undefined,
           },
         ],
       });

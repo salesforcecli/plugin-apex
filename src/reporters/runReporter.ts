@@ -43,13 +43,13 @@ export class RunReporter {
           StandardColors.error(
             `Error: Ln ${diagnostic.lineNumber ?? '<not provided>'}, Col ${diagnostic.columnNumber ?? '<not provided>'}`
           ),
-          StandardColors.error(`Error: ${diagnostic.compileProblem}\n`)
+          StandardColors.error(`Error: ${diagnostic.compileProblem ?? '<not provided>'}\n`)
         );
       } else {
         outputText.push(
           StandardColors.success(messages.getMessage('executeCompileSuccess')),
-          StandardColors.error(`Error: ${diagnostic.exceptionMessage}`),
-          StandardColors.error(`Error: ${diagnostic.exceptionStackTrace}`),
+          StandardColors.error(`Error: ${diagnostic.exceptionMessage ?? '<not provided>'}`),
+          StandardColors.error(`Error: ${diagnostic.exceptionStackTrace ?? '<not provided>'}`),
           '',
           response.logs ?? ''
         );

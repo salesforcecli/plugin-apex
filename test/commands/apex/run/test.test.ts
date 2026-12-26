@@ -19,7 +19,7 @@ import { Messages, Org } from '@salesforce/core';
 import sinon from 'sinon';
 import { Ux, stubSfCommandUx } from '@salesforce/sf-plugins-core';
 import { assert, expect } from 'chai';
-import { TestLevel, TestService } from '@salesforce/apex-node';
+import { TestService } from '@salesforce/apex-node';
 import Test from '../../../../src/commands/apex/run/test.js';
 import {
   runWithCoverage,
@@ -539,7 +539,7 @@ describe('apex:test:run', () => {
 
       const runTestAsynchronousSpy = sandbox.stub(TestService.prototype, 'runTestAsynchronous').throws(serverError);
       try {
-        await Test.run(['--test-level', TestLevel.RunSpecifiedTests.toString()]);
+        await Test.run(['--test-level', 'RunSpecifiedTests']);
         assert.fail('Unexpected successful outcome for async specified test run without tests.');
       } catch (e) {
         assert(e instanceof Error);
@@ -550,13 +550,7 @@ describe('apex:test:run', () => {
 
       const runTestSynchronousSpy = sandbox.stub(TestService.prototype, 'runTestSynchronous').throws(serverError);
       try {
-        await Test.run([
-          '--test-level',
-          TestLevel.RunSpecifiedTests.toString(),
-          '--class-names',
-          'myApex',
-          '--synchronous',
-        ]);
+        await Test.run(['--test-level', 'RunSpecifiedTests', '--class-names', 'myApex', '--synchronous']);
         assert.fail('Unexpected successful outcome for sync specified tests run.');
       } catch (e) {
         assert(e instanceof Error);
@@ -567,7 +561,7 @@ describe('apex:test:run', () => {
       expect(runTestAsynchronousSpy.calledOnce).to.be.true;
 
       try {
-        await Test.run(['--test-level', TestLevel.RunLocalTests.toString(), '--synchronous']);
+        await Test.run(['--test-level', 'RunLocalTests', '--synchronous']);
         assert.fail('Unexpected successful outcome for sync local test run.');
       } catch (e) {
         assert(e instanceof Error);

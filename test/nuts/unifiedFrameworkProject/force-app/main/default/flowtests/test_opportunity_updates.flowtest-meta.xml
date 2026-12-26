@@ -8,7 +8,7 @@
             <leftValueReference>$Record</leftValueReference>
             <type>InputTriggeringRecordInitial</type>
             <value>
-                <sobjectValue>{&quot;attributes&quot;:{&quot;type&quot;:&quot;Opportunity&quot;},&quot;AccountId&quot;:&quot;001D300000xpC0lIAE&quot;,&quot;Description&quot;:&quot;Agriculture&quot;,&quot;StageName&quot;:&quot;Prospecting&quot;,&quot;Probability&quot;:10,&quot;CloseDate&quot;:&quot;2026-10-01&quot;,&quot;Name&quot;:&quot;Test opp&quot;,&quot;OwnerId&quot;:&quot;005D3000007DeERIA0&quot;,&quot;ForecastCategoryName&quot;:&quot;Pipeline&quot;,&quot;IsPrivate&quot;:false}</sobjectValue>
+                <sobjectValue>{&quot;attributes&quot;:{&quot;type&quot;:&quot;Opportunity&quot;},&quot;AccountId&quot;:&quot;FLOW_TEST_ACCOUNT_ID&quot;,&quot;StageName&quot;:&quot;Prospecting&quot;,&quot;CloseDate&quot;:&quot;2099-01-01&quot;,&quot;Name&quot;:&quot;Test opp&quot;}</sobjectValue>
             </value>
         </parameters>
     </testPoints>
@@ -27,7 +27,7 @@
                 <leftValueReference>$Record.Description</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue></stringValue>
+                    <stringValue>Agriculture</stringValue>
                 </rightValue>
             </conditions>
         </assertions>
